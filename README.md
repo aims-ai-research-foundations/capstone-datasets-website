@@ -2,7 +2,7 @@
 
 A static website for discovering and accessing curated datasets for AI Research Foundations capstone projects across Africa.
 
-**Live site:** https://aims-ai-research-foundations.github.io/capstone-datasets-website/
+**Live site:** https://capstone.aims.ac.za
 
 ## Project Overview
 
