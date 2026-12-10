@@ -29,8 +29,9 @@
       {% for lang in include.dataset.languages limit:4 %}
       <span class="dataset-card__lang">{{ lang.name }}</span>
       {% endfor %}
-      {% if include.dataset.languages.size > 4 %}
-      <span class="dataset-card__lang">+{{ include.dataset.languages.size | minus: 4 }} more</span>
+      {% assign lang_total = include.dataset.language_count | default: include.dataset.languages.size %}
+      {% if lang_total > 4 %}
+      <span class="dataset-card__lang">+{{ lang_total | minus: 4 }} more</span>
       {% endif %}
     </div>
   </div>

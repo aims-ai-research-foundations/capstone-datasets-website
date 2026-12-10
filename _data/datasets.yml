@@ -1814,3 +1814,461 @@
   featured: false
   date_added: "2026-06-11"
 
+# =====================================================
+# December 2026 additions: 20 reviewed African datasets
+# (detail-page content lives in _datasets/<id>.md)
+# =====================================================
+
+- id: "waxal"
+  name: "WAXAL"
+  tagline: "Large-scale ASR and TTS speech corpus for Sub-Saharan Africa"
+  tasks: ["asr", "tts", "speech-recognition"]
+  size: "~14,100 h collected audio (~2,340 h transcribed ASR) + 235+ h studio TTS"
+  license: "CC-BY-4.0"
+  languages:
+    - { name: "Acholi" }
+    - { name: "Akan" }
+    - { name: "Dagbani" }
+    - { name: "Dholuo" }
+    - { name: "Ewe" }
+    - { name: "Fula" }
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Kikuyu" }
+    - { name: "Lingala" }
+    - { name: "Luganda" }
+    - { name: "Malagasy" }
+    - { name: "Shona" }
+    - { name: "Swahili" }
+    - { name: "Yoruba" }
+  language_count: 24
+  countries: ["UG", "GH", "RW", "SN", "KE", "NG"]
+  courses: ["08-capstone"]
+  difficulty: "advanced"
+  source_url: "https://huggingface.co/datasets/google/WaxalNLP"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "mzansitext"
+  name: "MzansiText"
+  tagline: "Curated pretraining corpus for all 11 official South African languages"
+  tasks: ["language-modeling", "pretraining"]
+  size: "~3.8B tokens across all 11 official languages"
+  license: "Check card"
+  languages:
+    - { name: "Afrikaans" }
+    - { name: "English" }
+    - { name: "isiZulu" }
+    - { name: "isiXhosa" }
+    - { name: "isiNdebele" }
+    - { name: "Sesotho" }
+    - { name: "Sepedi" }
+    - { name: "Setswana" }
+    - { name: "siSwati" }
+    - { name: "Tshivenda" }
+    - { name: "Xitsonga" }
+  countries: ["ZA"]
+  courses: ["01-build-slm"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/anrilombard/mzansi-text"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "afri-mcqa"
+  name: "Afri-MCQA"
+  tagline: "Multimodal cultural QA benchmark (text and speech)"
+  tasks: ["visual-question-answering", "cultural-evaluation", "benchmarking"]
+  size: "~7.5K QA pairs"
+  license: "CC BY-NC 4.0"
+  languages:
+    - { name: "15 African languages" }
+    - { name: "English" }
+  language_count: 16
+  countries: ["PAN-AF"]
+  courses: ["06-align"]
+  difficulty: "advanced"
+  source_url: "https://huggingface.co/datasets/Atnafu/Afri-MCQA"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "mghana-st"
+  name: "mghana-st"
+  tagline: "Speech translation dataset for Ghanaian languages"
+  tasks: ["speech-translation", "asr"]
+  size: "~16.1 h paired speech and English (annotation ongoing)"
+  license: "Check card"
+  languages:
+    - { name: "Ga" }
+    - { name: "Twi (Akuapem)" }
+    - { name: "Twi (Asante)" }
+    - { name: "Ewe" }
+    - { name: "Fante" }
+  countries: ["GH"]
+  courses: ["08-capstone"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/adwumatech-ai/mghana-st"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "afriberta-corpus"
+  name: "AfriBERTa Corpus"
+  tagline: "Pretraining text for 11 African languages"
+  tasks: ["language-modeling", "pretraining"]
+  size: "1M-10M lines"
+  license: "Apache 2.0"
+  languages:
+    - { name: "Afaan Oromoo" }
+    - { name: "Amharic" }
+    - { name: "Gahuza" }
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Nigerian Pidgin" }
+    - { name: "Somali" }
+    - { name: "Swahili" }
+    - { name: "Tigrinya" }
+    - { name: "Yoruba" }
+  language_count: 11
+  countries: ["PAN-AF"]
+  courses: ["01-build-slm"]
+  difficulty: "beginner"
+  source_url: "https://huggingface.co/datasets/castorini/afriberta-corpus"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "vukuzenzele"
+  name: "Vuk'uzenzele Corpus"
+  tagline: "South African government magazine text, monolingual and sentence-aligned"
+  tasks: ["language-modeling", "machine-translation", "sentence-similarity"]
+  size: "55 aligned language pairs + monolingual set"
+  license: "CC-BY-4.0"
+  languages:
+    - { name: "Afrikaans" }
+    - { name: "English" }
+    - { name: "isiZulu" }
+    - { name: "isiXhosa" }
+    - { name: "isiNdebele" }
+    - { name: "Sesotho" }
+    - { name: "Sepedi" }
+    - { name: "Setswana" }
+    - { name: "siSwati" }
+    - { name: "Tshivenda" }
+    - { name: "Xitsonga" }
+  countries: ["ZA"]
+  courses: ["01-build-slm"]
+  difficulty: "beginner"
+  source_url: "https://huggingface.co/datasets/dsfsi/vukuzenzele-monolingual"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "masakhapos"
+  name: "MasakhaPOS"
+  tagline: "Part-of-speech tagging for 20 African languages"
+  tasks: ["pos-tagging", "sequence-labeling"]
+  size: "~1.5K-1.8K sentences per language"
+  license: "CC BY-NC 4.0"
+  languages:
+    - { name: "Bambara" }
+    - { name: "Ghomala" }
+    - { name: "Ewe" }
+    - { name: "Fon" }
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Kinyarwanda" }
+    - { name: "Luganda" }
+    - { name: "Luo" }
+    - { name: "Mossi" }
+    - { name: "Chichewa" }
+    - { name: "Nigerian Pidgin" }
+    - { name: "chiShona" }
+    - { name: "Kiswahili" }
+    - { name: "Setswana" }
+    - { name: "Twi" }
+    - { name: "Wolof" }
+    - { name: "isiXhosa" }
+    - { name: "Yoruba" }
+    - { name: "isiZulu" }
+  countries: ["PAN-AF"]
+  courses: ["02-represent-data"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/masakhane/masakhapos"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "kinnews-kirnews"
+  name: "KINNEWS & KIRNEWS"
+  tagline: "News topic classification for Kinyarwanda and Kirundi"
+  tasks: ["topic-classification", "cross-lingual"]
+  size: "21,268 KIN + 4,612 KIR articles, 14 classes"
+  license: "MIT"
+  languages:
+    - { name: "Kinyarwanda" }
+    - { name: "Kirundi" }
+  countries: ["RW", "BI"]
+  courses: ["05-finetune"]
+  difficulty: "beginner"
+  source_url: "https://huggingface.co/datasets/andreniyongabo/kinnews_kirnews"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "brighter"
+  name: "BRIGHTER"
+  tagline: "Multi-label emotion recognition in 28 languages"
+  tasks: ["emotion-classification", "text-classification"]
+  size: "~100K instances total, ~2K-6K per language"
+  license: "Check card"
+  languages:
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Yoruba" }
+    - { name: "Amharic" }
+    - { name: "Kinyarwanda" }
+    - { name: "Nigerian Pidgin" }
+    - { name: "Oromo" }
+    - { name: "Tigrinya" }
+    - { name: "Afrikaans" }
+    - { name: "isiXhosa" }
+    - { name: "isiZulu" }
+    - { name: "Emakhuwa" }
+    - { name: "Swahili" }
+  language_count: 28
+  countries: ["PAN-AF"]
+  courses: ["05-finetune"]
+  difficulty: "intermediate"
+  source_url: "https://brighter-dataset.github.io"
+  source_type: "web"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "menyo-20k"
+  name: "MENYO-20k"
+  tagline: "Multi-domain Yoruba-English machine translation"
+  tasks: ["machine-translation", "domain-adaptation"]
+  size: "20,100 sentence pairs"
+  license: "CC BY-NC 4.0"
+  languages:
+    - { name: "Yoruba" }
+    - { name: "English" }
+  countries: ["NG"]
+  courses: ["05-finetune"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/UdS-LSV/menyo20k_mt"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "uhura"
+  name: "Uhura"
+  tagline: "Science QA and truthfulness benchmark in 6 African languages"
+  tasks: ["question-answering", "truthfulness", "benchmarking"]
+  size: "~1.2K ARC-Easy + ~800 TruthfulQA items per language"
+  license: "Check card"
+  languages:
+    - { name: "Amharic" }
+    - { name: "Hausa" }
+    - { name: "Northern Sotho" }
+    - { name: "Swahili" }
+    - { name: "Yoruba" }
+    - { name: "Zulu" }
+  countries: ["PAN-AF"]
+  courses: ["06-align"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/papers/2412.00948"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "kallaama"
+  name: "Kallaama"
+  tagline: "Agricultural speech in Senegal's three main languages"
+  tasks: ["asr", "speech-recognition"]
+  size: "125 hours (35 h expert-checked), ~12.6 GB"
+  license: "CC-BY 4.0"
+  languages:
+    - { name: "Wolof" }
+    - { name: "Pulaar" }
+    - { name: "Sereer" }
+  countries: ["SN"]
+  courses: ["08-capstone"]
+  difficulty: "intermediate"
+  source_url: "https://zenodo.org/records/10892569"
+  source_type: "zenodo"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "zambezi-voice"
+  name: "Zambezi Voice"
+  tagline: "Multilingual speech corpus for Zambian languages"
+  tasks: ["asr", "self-supervised-learning"]
+  size: "80+ h labelled, 350+ h unlabelled radio"
+  license: "CC BY-NC-ND 4.0"
+  languages:
+    - { name: "Bemba" }
+    - { name: "Nyanja" }
+    - { name: "Tonga" }
+    - { name: "Lozi" }
+    - { name: "Lunda" }
+  countries: ["ZM"]
+  courses: ["08-capstone"]
+  difficulty: "intermediate"
+  source_url: "https://github.com/unza-speech-lab/zambezi-voice"
+  source_type: "github"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "cassava-leaf-disease"
+  name: "Cassava Leaf Disease"
+  tagline: "Farmer-captured cassava leaf disease images"
+  tasks: ["image-classification", "computer-vision"]
+  size: "21,367 images, 5 classes"
+  license: "Kaggle competition rules"
+  languages:
+    - { name: "English (Metadata)" }
+  countries: ["UG"]
+  courses: ["03-neural-networks"]
+  difficulty: "intermediate"
+  source_url: "https://www.kaggle.com/competitions/cassava-leaf-disease-classification"
+  source_type: "kaggle"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "tukabench"
+  name: "TukaBench"
+  tagline: "Culturally grounded jailbreak benchmark for African languages"
+  tasks: ["safety-evaluation", "jailbreak", "over-refusal"]
+  size: "2,400 prompts (100 harm + 100 culture + 100 benign per language)"
+  license: "CC-BY-NC 4.0"
+  languages:
+    - { name: "Amharic" }
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Chichewa" }
+    - { name: "Kiswahili" }
+    - { name: "isiXhosa" }
+    - { name: "Yoruba" }
+    - { name: "English" }
+  countries: ["PAN-AF"]
+  courses: ["06-align"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/McGill-NLP/tukabench"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "instructlr"
+  name: "InstructLR (Zarma, Bambara, Fulfulde)"
+  tagline: "Instruction-response pairs for three West African languages"
+  tasks: ["instruction-tuning", "question-answering", "chain-of-thought"]
+  size: "Up to 50,000 pairs per language (per paper)"
+  license: "CC-BY-SA 4.0"
+  languages:
+    - { name: "Zarma" }
+    - { name: "Bambara" }
+    - { name: "Fulfulde" }
+  countries: ["NE", "ML"]
+  courses: ["05-finetune"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/27Group/InstructLR_Generate_Datasets"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "luganda-bilingual-literacy"
+  name: "Luganda Bilingual Literacy Exercises"
+  tagline: "P1-P3 bilingual literacy exercises for Ugandan schools"
+  tasks: ["question-answering", "education", "instruction-tuning"]
+  size: "3,472 exercises"
+  license: "Apache 2.0"
+  languages:
+    - { name: "Luganda" }
+    - { name: "English" }
+  countries: ["UG"]
+  courses: ["05-finetune"]
+  difficulty: "beginner"
+  source_url: "https://huggingface.co/datasets/CraneAILabs/luganda-bilingual-literacy-exercises"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "afrimed-pii-teval-novel"
+  name: "AfriMed-PII teval-novel"
+  tagline: "Clinical PII de-identification test set with unseen names"
+  tasks: ["token-classification", "de-identification", "pii"]
+  size: "1,868 rows (~230 documents per language)"
+  license: "CC-BY-4.0"
+  languages:
+    - { name: "Luganda" }
+    - { name: "Kiswahili" }
+    - { name: "Kinyarwanda" }
+    - { name: "Dholuo" }
+  countries: ["UG", "KE", "TZ", "RW"]
+  courses: ["05-finetune"]
+  difficulty: "advanced"
+  source_url: "https://huggingface.co/datasets/CraneAILabs/afrimed-pii-teval-novel"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "afrihg"
+  name: "AfriHG"
+  tagline: "News headline generation for 16 languages spoken in Africa"
+  tasks: ["headline-generation", "summarization", "text-generation"]
+  size: "Article-headline pairs in 16 languages"
+  license: "CC BY-NC-SA 4.0 (XL-Sum portion); check repo"
+  languages:
+    - { name: "Amharic" }
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Kirundi" }
+    - { name: "Nigerian Pidgin" }
+    - { name: "Oromo" }
+    - { name: "Somali" }
+    - { name: "Swahili" }
+    - { name: "Tigrinya" }
+    - { name: "Yoruba" }
+    - { name: "chiShona" }
+    - { name: "isiXhosa" }
+    - { name: "isiZulu" }
+    - { name: "Arabic" }
+    - { name: "English" }
+    - { name: "French" }
+  countries: ["PAN-AF"]
+  courses: ["05-finetune"]
+  difficulty: "intermediate"
+  source_url: "https://github.com/dadelani/AfriHG"
+  source_type: "github"
+  featured: false
+  date_added: "2026-12-04"
+
+- id: "afriguard"
+  name: "AfriGuard"
+  tagline: "Safety classification and refusal dataset for ten African languages"
+  tasks: ["safety-classification", "refusal", "text-classification"]
+  size: "19,747 prompts (9,607 train, 200 validation, 9,940 test)"
+  license: "CC-BY-4.0"
+  languages:
+    - { name: "Amharic" }
+    - { name: "Hausa" }
+    - { name: "Igbo" }
+    - { name: "Oromo" }
+    - { name: "Shona" }
+    - { name: "Swahili" }
+    - { name: "Twi" }
+    - { name: "Wolof" }
+    - { name: "Yoruba" }
+    - { name: "isiZulu" }
+    - { name: "English" }
+  countries: ["ET", "NG", "KE", "TZ", "ZW", "ZA", "GH", "SN"]
+  courses: ["06-align"]
+  difficulty: "intermediate"
+  source_url: "https://huggingface.co/datasets/israel/AfriGuard"
+  source_type: "huggingface"
+  featured: false
+  date_added: "2026-12-04"

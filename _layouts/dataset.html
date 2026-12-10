@@ -47,6 +47,9 @@ layout: default
       {% endfor %}
       <span class="dataset-card__badge dataset-card__badge--size">{{ dataset.size }}</span>
       <span class="dataset-card__badge dataset-card__badge--license">{{ dataset.license }}</span>
+      {% if dataset.synthetic %}
+      <span class="dataset-card__badge dataset-badge--synthetic" title="Partly AI-generated">Synthetic</span>
+      {% endif %}
     </div>
 
     <div class="dataset-detail__actions">
@@ -63,7 +66,15 @@ layout: default
         Read Paper
       </a>
       {% endif %}
+      {% for url in dataset.extra_links %}
+      <a href="{{ url }}" class="btn btn--outline" target="_blank" rel="noopener">
+        Related Dataset
+      </a>
+      {% endfor %}
     </div>
+    {% if dataset.paper_url and dataset.paper_note %}
+    <p class="paper-note">{{ dataset.paper_note }}</p>
+    {% endif %}
   </div>
 </div>
 
@@ -76,6 +87,9 @@ layout: default
           {% for lang in dataset.languages %}
           <span class="dataset-card__lang">{{ lang.name }}</span>
           {% endfor %}
+          {% if dataset.language_count and dataset.language_count > dataset.languages.size %}
+          <span class="dataset-card__lang">+{{ dataset.language_count | minus: dataset.languages.size }} more</span>
+          {% endif %}
         </div>
       </div>
 
@@ -91,22 +105,28 @@ layout: default
       <div class="sidebar__section">
         <h3>Details</h3>
         <table>
+          {% if dataset.format %}
           <tr>
             <td>Format</td>
             <td>{{ dataset.format | join: ", " }}</td>
           </tr>
+          {% endif %}
           <tr>
             <td>Difficulty</td>
             <td>{{ dataset.difficulty | capitalize }}</td>
           </tr>
+          {% if dataset.compute %}
           <tr>
             <td>Compute</td>
             <td>{{ dataset.compute | capitalize }}</td>
           </tr>
+          {% endif %}
+          {% if dataset.colab_friendly != nil %}
           <tr>
             <td>Colab-friendly</td>
             <td>{% if dataset.colab_friendly %}Yes{% else %}No{% endif %}</td>
           </tr>
+          {% endif %}
         </table>
       </div>
 
@@ -127,6 +147,15 @@ layout: default
     </aside>
 
     <div class="dataset-detail__content">
+      {% if dataset.content_warning %}
+      <div class="content-warning" role="note">
+        <div>
+          <strong class="content-warning__title">Content warning</strong>
+          <p>{{ dataset.content_warning }}</p>
+        </div>
+      </div>
+      {% endif %}
+
       <section class="dataset-detail__section">
         <h2>Description</h2>
         {{ dataset.description | markdownify }}
@@ -150,6 +179,7 @@ layout: default
         <h2>Project Ideas</h2>
         <div class="grid grid--2">
           {% for idea in dataset.project_ideas %}
+          {% if idea.title %}
           <div class="card">
             <div class="card__body">
               <h4>{{ idea.title }}</h4>
@@ -157,8 +187,97 @@ layout: default
               <span class="tag tag--outline">{{ idea.difficulty | capitalize }}</span>
             </div>
           </div>
+          {% else %}
+          <article class="idea-card">
+            <span class="idea-card__number" aria-label="Idea {{ forloop.index }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <p class="idea-card__text">{{ idea.description }}</p>
+            <footer class="idea-card__footer">
+              <span class="idea-card__footer-label">Capstone path</span>
+              {% if idea.path and idea.path != "" %}
+              <span class="idea-card__paths">
+                {% assign paths = idea.path | split: " + " %}
+                {% for path in paths %}
+                {% assign path_slug = path | slugify %}
+                <span class="path-pill path-pill--{{ path_slug }}">{{ path }}</span>
+                {% endfor %}
+              </span>
+              {% else %}
+              <span class="idea-card__no-path">Outside the three paths</span>
+              {% endif %}
+            </footer>
+          </article>
+          {% endif %}
           {% endfor %}
         </div>
+      </section>
+      {% endif %}
+
+      {% if dataset.limitations %}
+      <section class="dataset-detail__section">
+        <h2>Limitations and Fixes</h2>
+        <ul class="limitation-list">
+          {% for item in dataset.limitations %}
+          <li>{{ item.problem }} <span class="limitation-list__fix"><strong>Fix:</strong> {{ item.fix }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if dataset.data_card %}
+      <section class="dataset-detail__section">
+        <h2>Data Card</h2>
+        <div class="data-card">
+          {% for section in site.data.data_card_template %}
+          {% assign answer = dataset.data_card[section.key] %}
+          {% if answer %}
+          <details class="data-card__item">
+            <summary class="data-card__summary">{{ section.title }}</summary>
+            <div class="data-card__body">
+              <p class="data-card__question">{{ section.question }}</p>
+              {% if section.key == "input_vs_output" and dataset.io %}
+              <div class="io-flows">
+              {% for pair in dataset.io %}
+              <div class="io-flow" role="group" aria-label="Input, model and output">
+                <div class="io-flow__box io-flow__box--input">
+                  <span class="io-flow__label">Input</span>
+                  <span class="io-flow__text">{{ pair.input }}</span>
+                  {% if pair.input_example %}
+                  <span class="io-flow__example"><span class="io-flow__example-label">Example</span>{{ pair.input_example }}</span>
+                  {% endif %}
+                </div>
+                <span class="io-flow__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h42"></path><path d="M34 3l10 9-10 9"></path></svg>
+                </span>
+                <div class="io-flow__box io-flow__box--model">
+                  <span class="io-flow__label">Model</span>
+                </div>
+                <span class="io-flow__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h42"></path><path d="M34 3l10 9-10 9"></path></svg>
+                </span>
+                <div class="io-flow__box io-flow__box--output">
+                  <span class="io-flow__label">Output</span>
+                  <span class="io-flow__text">{{ pair.output }}</span>
+                  {% if pair.output_example %}
+                  <span class="io-flow__example"><span class="io-flow__example-label">Example</span>{{ pair.output_example }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% endfor %}
+              <p class="io-flows__note">Examples are illustrative and not taken from the dataset.</p>
+              </div>
+              {% endif %}
+              <p class="data-card__answer">{{ answer }}</p>
+            </div>
+          </details>
+          {% endif %}
+          {% endfor %}
+        </div>
+        <p class="data-card__sources">
+          Sources:
+          <a href="{{ dataset.source_url }}" target="_blank" rel="noopener">Dataset page</a>
+          {% if dataset.paper_url %}&middot; <a href="{{ dataset.paper_url }}" target="_blank" rel="noopener">Paper</a>{% endif %}
+          {% for url in dataset.extra_links %}&middot; <a href="{{ url }}" target="_blank" rel="noopener">Related dataset</a>{% endfor %}
+        </p>
       </section>
       {% endif %}
 
