@@ -1,0 +1,26 @@
+name: Propose a dataset
+description: Suggest a dataset for the capstone catalog
+labels: ["new-dataset"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Dataset name }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes:
+      label: Link to the dataset
+      description: Hugging Face, Zenodo, GitHub, Kaggle or an institutional repository.
+    validations: { required: true }
+  - type: input
+    id: license
+    attributes:
+      label: Licence
+      description: Write "unknown" if you could not find one.
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful for capstone projects?
+      description: Languages, countries, tasks, size, and which course it fits.
+    validations: { required: true }

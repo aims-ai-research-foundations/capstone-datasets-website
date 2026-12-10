@@ -102,8 +102,9 @@ description: Browse our curated collection of datasets for AI Research Foundatio
             {% for lang in dataset.languages limit:4 %}
             <span class="dataset-card__lang">{{ lang.name }}</span>
             {% endfor %}
-            {% if dataset.languages.size > 4 %}
-            <span class="dataset-card__lang">+{{ dataset.languages.size | minus: 4 }} more</span>
+            {% assign lang_total = dataset.language_count | default: dataset.languages.size %}
+            {% if lang_total > 4 %}
+            <span class="dataset-card__lang">+{{ lang_total | minus: 4 }} more</span>
             {% endif %}
           </div>
         </div>
@@ -122,6 +123,8 @@ description: Browse our curated collection of datasets for AI Research Foundatio
       {% endfor %}
     </div>
 
+    <nav class="pagination" id="dataset-pagination" aria-label="Dataset pages" hidden></nav>
+
     <div id="no-results" class="no-results hidden">
       <p class="text-gray-500">No datasets found matching your criteria.</p>
       <button class="btn btn--outline mt-4" onclick="resetFilters()">Reset Filters</button>
@@ -129,6 +132,7 @@ description: Browse our curated collection of datasets for AI Research Foundatio
   </div>
 </div>
 
+<script src="{{ '/assets/js/pagination.js' | relative_url }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const searchInput = document.getElementById('search-input');
@@ -137,6 +141,38 @@ document.addEventListener('DOMContentLoaded', function() {
   const resultCount = document.getElementById('result-count');
   const filterButtons = document.querySelectorAll('.filters__btn');
   const totalDatasets = datasetGrid.querySelectorAll('.dataset-card').length;
+
+  // Show 12 cards per page; the result line reports the range on screen
+  const pager = createPagination({
+    nav: document.getElementById('dataset-pagination'),
+    pageSize: 12,
+    scrollTarget: resultCount,
+    onChange: updateResultCount,
+  });
+
+  /**
+   * Describe what is on screen, e.g. "Showing 13 to 24 of 65 datasets".
+   *
+   * @param {Object} state Pagination state from the paginator.
+   * @param {number} state.start First card shown (1-based).
+   * @param {number} state.end Last card shown.
+   * @param {number} state.total Number of cards matching the filters.
+   * @param {number} state.pageCount Number of pages.
+   * @returns {void}
+   */
+  function updateResultCount(state) {
+    const filtered = state.total !== totalDatasets;
+    const noun = filtered ? ' matching datasets' : ' datasets';
+
+    if (state.pageCount > 1) {
+      resultCount.innerHTML = 'Showing <strong>' + state.start + ' to ' + state.end +
+        '</strong> of ' + state.total + noun;
+    } else if (filtered) {
+      resultCount.innerHTML = 'Showing <strong>' + state.total + '</strong> of ' + totalDatasets + ' datasets';
+    } else {
+      resultCount.innerHTML = 'Showing <strong>' + totalDatasets + '</strong> datasets';
+    }
+  }
 
   let activeFilters = {
     country: 'all',
@@ -186,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function applyFilters() {
     const cards = datasetGrid.querySelectorAll('.dataset-card');
-    let visibleCount = 0;
+    const matching = [];
 
     cards.forEach(card => {
       let show = true;
@@ -229,18 +265,14 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       card.style.display = show ? '' : 'none';
-      if (show) visibleCount++;
+      if (show) matching.push(card);
     });
 
-    // Update result count
-    if (visibleCount === totalDatasets) {
-      resultCount.innerHTML = 'Showing <strong>' + totalDatasets + '</strong> datasets';
-    } else {
-      resultCount.innerHTML = 'Showing <strong>' + visibleCount + '</strong> of ' + totalDatasets + ' datasets';
-    }
+    // Page through the matches (back to page 1 whenever the filters change)
+    pager.setItems(matching);
 
     // Show/hide no results message
-    noResults.classList.toggle('hidden', visibleCount > 0);
+    noResults.classList.toggle('hidden', matching.length > 0);
   }
 
   // Reset filters function

@@ -132,6 +132,253 @@
   }
 }
 
+// Input -> Model -> Output diagram (data card)
+.io-flows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  margin: $spacing-5 0 $spacing-6;
+  padding: $spacing-6;
+  background-color: $gray-50;
+  border: 1px solid $gray-200;
+  border-radius: $radius-xl;
+
+  &__note {
+    margin: 0;
+    font-size: $font-size-xs;
+    font-style: italic;
+    color: $gray-500;
+  }
+}
+
+.io-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $spacing-3;
+
+  @media (min-width: $breakpoint-md) {
+    flex-direction: row;
+    gap: $spacing-4;
+  }
+
+  &__box {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2;
+    padding: $spacing-5;
+    border: 2px solid $gray-300;
+    border-radius: $radius-lg;
+    background-color: $white;
+    min-width: 0;
+
+    &--input {
+      flex: 1 1 0;
+      border-color: rgba($info, 0.55);
+    }
+
+    &--model {
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      min-width: 7rem;
+      padding: $spacing-4 $spacing-5;
+
+      @media (min-width: $breakpoint-md) {
+        align-self: center;
+        min-height: 5rem;
+      }
+      border-color: $primary;
+      background-color: $primary;
+    }
+
+    &--output {
+      flex: 1 1 0;
+      border-color: rgba($secondary, 0.55);
+    }
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    .io-flow__box--input & { color: darken($info, 15%); }
+    .io-flow__box--output & { color: $secondary-dark; }
+
+    .io-flow__box--model & {
+      font-family: $font-display;
+      font-size: $font-size-base;
+      letter-spacing: 0.04em;
+      color: $accent;
+    }
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    line-height: 1.45;
+    color: $gray-900;
+  }
+
+  &__example {
+    display: block;
+    margin-top: $spacing-2;
+    padding: $spacing-3 $spacing-4;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    color: $gray-700;
+    border: 1px dashed $gray-300;
+    border-radius: $radius-md;
+
+    .io-flow__box--input & { background-color: rgba($info, 0.06); }
+    .io-flow__box--output & { background-color: rgba($secondary, 0.06); }
+  }
+
+  &__example-label {
+    display: block;
+    margin-bottom: $spacing-1;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $gray-500;
+  }
+
+  // Arrow: points down on phones, right on wider screens
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    color: $primary;
+
+    svg {
+      width: 2.5rem;
+      height: 1.25rem;
+      transform: rotate(90deg);
+
+      @media (min-width: $breakpoint-md) {
+        transform: none;
+      }
+    }
+  }
+}
+
+// Project idea cards (new-format ideas: description + capstone path)
+.idea-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+  height: 100%;
+  padding: $spacing-6;
+  background-color: $white;
+  border: 1px solid $gray-200;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-normal, transform $transition-normal, border-color $transition-normal;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $gray-300;
+      box-shadow: $shadow-lg;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    width: 3rem;
+    height: 3rem;
+    border-radius: $radius-lg;
+    background-color: $accent;
+    color: $primary;
+    font-family: $font-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    line-height: 1;
+  }
+
+  &__text {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+    color: $gray-900;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-2 $spacing-3;
+    min-height: 3.25rem;
+    padding-top: $spacing-4;
+    border-top: 1px solid $gray-200;
+  }
+
+  &__footer-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $gray-500;
+  }
+
+  &__no-path {
+    font-size: $font-size-sm;
+    font-style: italic;
+    color: $gray-500;
+  }
+
+  &__paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-2;
+  }
+}
+
+// Capstone path pills: one colour per path
+.path-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-1 $spacing-3;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-full;
+  background-color: rgba($primary, 0.08);
+  color: $primary;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: $radius-full;
+    background-color: currentColor;
+  }
+
+  &--classification {
+    background-color: rgba($info, 0.12);
+    color: darken($info, 18%);
+  }
+
+  &--summarization {
+    background-color: rgba($secondary, 0.12);
+    color: $secondary-dark;
+  }
+
+  &--conversational-assistant {
+    background-color: rgba($course-02, 0.12);
+    color: darken($course-02, 15%);
+  }
+}
+
 // Dataset Card
 .dataset-card {
   display: flex;
@@ -1116,6 +1363,96 @@
   }
 }
 
+// Pagination controls (dataset catalog and course pages)
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-3;
+  margin-top: $spacing-10;
+  padding-top: $spacing-8;
+  border-top: 1px solid $gray-200;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+    }
+  }
+
+  &__page,
+  &__step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 $spacing-3;
+    font-family: inherit;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $gray-700;
+    background-color: $white;
+    border: 1px solid $gray-200;
+    border-radius: $radius-lg;
+    cursor: pointer;
+    transition: border-color $transition-fast, color $transition-fast, background-color $transition-fast;
+
+    &:hover:not(:disabled):not([aria-current]) {
+      border-color: $primary;
+      color: $primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__page[aria-current="page"] {
+    background-color: $primary;
+    border-color: $primary;
+    color: $accent;
+    cursor: default;
+  }
+
+  &__step {
+    padding: 0 $spacing-4;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  // Phones show arrows only; the buttons keep their aria-label
+  &__step-label {
+    display: none;
+
+    @media (min-width: $breakpoint-sm) {
+      display: inline;
+    }
+  }
+
+  &__gap {
+    padding: 0 $spacing-1;
+    color: $gray-400;
+  }
+}
+
 // No results message
 .no-results {
   padding: $spacing-8 0;
@@ -1124,5 +1461,99 @@
 
   @media (min-width: $breakpoint-md) {
     padding: $spacing-12 0;
+  }
+}
+
+// Dataset detail: review sections (capstone ideas, limitations, data card)
+.dataset-badge--synthetic {
+  background-color: rgba($info, 0.12);
+  color: $info;
+}
+
+.content-warning {
+  display: flex;
+  gap: $spacing-3;
+  align-items: flex-start;
+  margin-bottom: $spacing-6;
+  padding: $spacing-4;
+  background-color: rgba($error, 0.06);
+  border: 1px solid rgba($error, 0.35);
+  border-left-width: 4px;
+  border-radius: $radius-lg;
+  color: $gray-800;
+
+  &__title {
+    display: block;
+    margin-bottom: $spacing-1;
+    font-weight: $font-weight-semibold;
+    color: $error;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.paper-note {
+  margin-top: $spacing-3;
+  font-size: $font-size-sm;
+  color: $gray-600;
+}
+
+.limitation-list {
+  li {
+    margin-bottom: $spacing-3;
+  }
+
+  &__fix {
+    color: $gray-700;
+  }
+}
+
+.data-card {
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  &__item + &__item {
+    border-top: 1px solid $gray-200;
+  }
+
+  &__summary {
+    padding: $spacing-3 $spacing-4;
+    font-weight: $font-weight-semibold;
+    color: $primary;
+    background-color: $gray-50;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $gray-100;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: -2px;
+    }
+  }
+
+  &__body {
+    padding: $spacing-3 $spacing-4 $spacing-4;
+  }
+
+  &__question {
+    margin: 0 0 $spacing-2;
+    font-size: $font-size-sm;
+    font-style: italic;
+    color: $gray-500;
+  }
+
+  &__answer {
+    margin: 0;
+  }
+
+  &__sources {
+    margin-top: $spacing-3;
+    font-size: $font-size-sm;
+    color: $gray-600;
   }
 }
