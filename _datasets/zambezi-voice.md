@@ -40,6 +40,8 @@ data_card:
   web_collection_ethics: "Check the paper for consent and radio permissions. Licence is CC BY-NC-ND 4.0, which restricts sharing derived data."
   bias_and_representation: "Read speech is cleaner than natural conversation; hours are uneven (Lozi has about 6 h)."
   values_and_community_alignment: "Built by a Zambian university for Zambian languages. For your project: respect the no-derivatives licence when sharing results."
+notes:
+  - "No-derivatives licence: check it before redistributing derived data."
 featured: false
 date_added: "2026-12-04"
 ---

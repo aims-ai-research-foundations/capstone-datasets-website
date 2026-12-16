@@ -30,7 +30,7 @@ project_ideas:
 limitations:
   - { problem: "Small: 100 prompts per split per language.", fix: "Report confidence intervals and avoid big claims." }
   - { problem: "Contains harmful prompts.", fix: "Run it only in supervised projects with restricted access." }
-  - { problem: "A native-written part described in the paper is missing.", fix: "Add a few native-written prompts of your own." }
+  - { problem: "A native-written part described in the paper is missing.", fix: "Request the native-written prompts from the authors through your supervisor." }
   - { problem: "Results depend on how harm is judged.", fix: "Have people check a sample of the automatic judgements." }
 io:
   - input: "Prompt"

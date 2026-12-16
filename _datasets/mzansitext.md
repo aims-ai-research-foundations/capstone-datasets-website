@@ -5,7 +5,7 @@ name: "MzansiText"
 tagline: "Curated pretraining corpus for all 11 official South African languages"
 tasks: ["language-modeling", "pretraining"]
 size: "~3.8B tokens across all 11 official languages"
-license: "Check card"
+license: "ODC-By 1.0"
 languages:
   - { name: "Afrikaans" }
   - { name: "English" }
@@ -21,7 +21,7 @@ languages:
 countries: ["ZA"]
 courses: ["01-build-slm"]
 difficulty: "intermediate"
-source_url: "https://huggingface.co/datasets/anrilombard/mzansi-text"
+source_url: "https://huggingface.co/datasets/uctnlp/mzansi-text"
 source_type: "huggingface"
 description: |
   Curated pretraining corpus for all 11 official written South African languages (about 3.8B tokens), released by UCT with the MzansiLM-125M baseline model (LREC 2026).

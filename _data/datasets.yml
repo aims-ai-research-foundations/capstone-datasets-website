@@ -1824,7 +1824,7 @@
   tagline: "Large-scale ASR and TTS speech corpus for Sub-Saharan Africa"
   tasks: ["asr", "tts", "speech-recognition"]
   size: "~14,100 h collected audio (~2,340 h transcribed ASR) + 235+ h studio TTS"
-  license: "CC-BY-4.0"
+  license: "CC BY-SA 4.0 (Ghana languages: CC BY 4.0)"
   languages:
     - { name: "Acholi" }
     - { name: "Akan" }
@@ -1855,7 +1855,7 @@
   tagline: "Curated pretraining corpus for all 11 official South African languages"
   tasks: ["language-modeling", "pretraining"]
   size: "~3.8B tokens across all 11 official languages"
-  license: "Check card"
+  license: "ODC-By 1.0"
   languages:
     - { name: "Afrikaans" }
     - { name: "English" }
@@ -1871,7 +1871,7 @@
   countries: ["ZA"]
   courses: ["01-build-slm"]
   difficulty: "intermediate"
-  source_url: "https://huggingface.co/datasets/anrilombard/mzansi-text"
+  source_url: "https://huggingface.co/datasets/uctnlp/mzansi-text"
   source_type: "huggingface"
   featured: false
   date_added: "2026-12-04"
@@ -1899,7 +1899,7 @@
   tagline: "Speech translation dataset for Ghanaian languages"
   tasks: ["speech-translation", "asr"]
   size: "~16.1 h paired speech and English (annotation ongoing)"
-  license: "Check card"
+  license: "CC BY 4.0 (Ewe audio: CC BY-NC-ND 4.0)"
   languages:
     - { name: "Ga" }
     - { name: "Twi (Akuapem)" }
@@ -2023,16 +2023,13 @@
   tagline: "Multi-label emotion recognition in 28 languages"
   tasks: ["emotion-classification", "text-classification"]
   size: "~100K instances total, ~2K-6K per language"
-  license: "Check card"
+  license: "CC BY 4.0"
   languages:
     - { name: "Hausa" }
     - { name: "Igbo" }
     - { name: "Yoruba" }
-    - { name: "Amharic" }
     - { name: "Kinyarwanda" }
     - { name: "Nigerian Pidgin" }
-    - { name: "Oromo" }
-    - { name: "Tigrinya" }
     - { name: "Afrikaans" }
     - { name: "isiXhosa" }
     - { name: "isiZulu" }
@@ -2069,7 +2066,7 @@
   tagline: "Science QA and truthfulness benchmark in 6 African languages"
   tasks: ["question-answering", "truthfulness", "benchmarking"]
   size: "~1.2K ARC-Easy + ~800 TruthfulQA items per language"
-  license: "Check card"
+  license: "MIT"
   languages:
     - { name: "Amharic" }
     - { name: "Hausa" }
@@ -2080,7 +2077,7 @@
   countries: ["PAN-AF"]
   courses: ["06-align"]
   difficulty: "intermediate"
-  source_url: "https://huggingface.co/papers/2412.00948"
+  source_url: "https://huggingface.co/datasets/masakhane/uhura-arc-easy"
   source_type: "huggingface"
   featured: false
   date_added: "2026-12-04"
@@ -2167,7 +2164,7 @@
   tagline: "Instruction-response pairs for three West African languages"
   tasks: ["instruction-tuning", "question-answering", "chain-of-thought"]
   size: "Up to 50,000 pairs per language (per paper)"
-  license: "CC-BY-SA 4.0"
+  license: "CC BY 4.0"
   languages:
     - { name: "Zarma" }
     - { name: "Bambara" }
@@ -2221,7 +2218,7 @@
   tagline: "News headline generation for 16 languages spoken in Africa"
   tasks: ["headline-generation", "summarization", "text-generation"]
   size: "Article-headline pairs in 16 languages"
-  license: "CC BY-NC-SA 4.0 (XL-Sum portion); check repo"
+  license: "Apache 2.0"
   languages:
     - { name: "Amharic" }
     - { name: "Hausa" }

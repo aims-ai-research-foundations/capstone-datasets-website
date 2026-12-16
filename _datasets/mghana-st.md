@@ -5,7 +5,7 @@ name: "mghana-st"
 tagline: "Speech translation dataset for Ghanaian languages"
 tasks: ["speech-translation", "asr"]
 size: "~16.1 h paired speech and English (annotation ongoing)"
-license: "Check card"
+license: "CC BY 4.0 (Ewe audio: CC BY-NC-ND 4.0)"
 languages:
   - { name: "Ga" }
   - { name: "Twi (Akuapem)" }
@@ -21,11 +21,11 @@ description: |
   Speech translation dataset for Ghanaian languages (Ga, Twi Akuapem and Asante, Ewe, Fante): local-language audio paired with English translations made directly from the audio (MRL 2026).
 paper_url: "https://aclanthology.org/2026.mrl-1.49/"
 project_ideas:
-  - { description: "Build a speech translator that turns spoken Twi or Ewe into English text for market traders or health workers, using a small speech model.", path: "" }
+  - { description: "Build a speech translator that turns spoken Twi into English text for market traders or health workers, using a small speech model.", path: "" }
   - { description: "Build a tool that tags laughter, music and background noise in Ghanaian radio clips, using the dataset's event labels.", path: "Classification" }
 limitations:
   - { problem: "Small (about 16 hours).", fix: "Fine-tune a pretrained multilingual speech model rather than training from scratch." }
-  - { problem: "Audio comes from two other datasets.", fix: "Check the UGSpeechData and Ashesi licences, and confirm this dataset's own licence." }
+  - { problem: "The Ewe audio is CC BY-NC-ND 4.0 (non-commercial; sharing modified Ewe audio needs permission from the University of Ghana HCI Lab).", fix: "Use Ga, Twi or Fante for anything you modify or share, and keep Ewe to non-commercial research." }
   - { problem: "Leans toward money and banking topics.", fix: "Test on other topics before claiming general performance." }
 io:
   - input: "Audio in a Ghanaian language"
@@ -40,6 +40,8 @@ data_card:
   web_collection_ethics: "Not web-scraped. Consent and licence come from the two upstream datasets, so check both before use."
   bias_and_representation: "Four language varieties only; audio from the financial-inclusion source leans toward money and banking topics."
   values_and_community_alignment: "Ghanaian-led and built with local annotators. For your project: think about who would use speech translation (e.g. market traders, health workers) and test with them."
+notes:
+  - "Annotations and the Ga, Twi and Fante audio are CC BY 4.0. The Ewe audio is CC BY-NC-ND 4.0: non-commercial use only, and sharing modified Ewe audio needs permission from the University of Ghana HCI Lab."
 featured: false
 date_added: "2026-12-04"
 ---

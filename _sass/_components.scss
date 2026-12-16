@@ -1470,6 +1470,67 @@
   color: $info;
 }
 
+// Notes callout on the detail page (licence caveats, provenance, tips)
+.notes-callout {
+  margin: 0 0 $spacing-8;
+  padding: $spacing-5 $spacing-6;
+  background-color: rgba($info, 0.06);
+  border: 1px solid rgba($info, 0.3);
+  border-radius: $radius-xl;
+
+  &__title {
+    margin: 0 0 $spacing-3;
+    padding: 0;
+    border: 0;
+    font-family: $font-sans;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: darken($info, 18%);
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: $spacing-5;
+
+    li {
+      margin-bottom: $spacing-2;
+      line-height: 1.6;
+      color: $gray-800;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.dataset-badge--gated {
+  background-color: rgba($warning, 0.16);
+  color: darken($warning, 22%);
+}
+
+.access-notice {
+  margin-bottom: $spacing-6;
+  padding: $spacing-4 $spacing-5;
+  background-color: rgba($warning, 0.08);
+  border: 1px solid rgba($warning, 0.45);
+  border-radius: $radius-lg;
+  color: $gray-800;
+
+  &__title {
+    display: block;
+    margin-bottom: $spacing-1;
+    font-weight: $font-weight-semibold;
+    color: darken($warning, 25%);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
 .content-warning {
   display: flex;
   gap: $spacing-3;
@@ -1478,7 +1539,6 @@
   padding: $spacing-4;
   background-color: rgba($error, 0.06);
   border: 1px solid rgba($error, 0.35);
-  border-left-width: 4px;
   border-radius: $radius-lg;
   color: $gray-800;
 

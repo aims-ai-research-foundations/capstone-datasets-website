@@ -5,16 +5,13 @@ name: "BRIGHTER"
 tagline: "Multi-label emotion recognition in 28 languages"
 tasks: ["emotion-classification", "text-classification"]
 size: "~100K instances total, ~2K-6K per language"
-license: "Check card"
+license: "CC BY 4.0"
 languages:
   - { name: "Hausa" }
   - { name: "Igbo" }
   - { name: "Yoruba" }
-  - { name: "Amharic" }
   - { name: "Kinyarwanda" }
   - { name: "Nigerian Pidgin" }
-  - { name: "Oromo" }
-  - { name: "Tigrinya" }
   - { name: "Afrikaans" }
   - { name: "isiXhosa" }
   - { name: "isiZulu" }
@@ -38,7 +35,7 @@ limitations:
   - { problem: "Some text comes from social media.", fix: "Remove usernames and personal details before sharing outputs." }
 io:
   - input: "Text"
-    input_example: "\"I finally passed my exam!\" (written in Amharic)"
+    input_example: "\"I finally passed my exam!\" (written in Hausa)"
     output: "One or more emotion labels"
     output_example: "joy"
 data_card:

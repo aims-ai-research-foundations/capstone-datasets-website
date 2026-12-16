@@ -55,6 +55,8 @@ data_card:
   web_collection_ethics: "News text collected from online outlets. Released for non-commercial use."
   bias_and_representation: "News only; 20 languages, so many African languages and dialects are missing."
   values_and_community_alignment: "Community-built by native speakers through Masakhane. For your project: credit annotators and share models back with the community."
+notes:
+  - "Non-commercial use only."
 featured: false
 date_added: "2026-12-04"
 ---

@@ -50,6 +50,9 @@ layout: default
       {% if dataset.synthetic %}
       <span class="dataset-card__badge dataset-badge--synthetic" title="Partly AI-generated">Synthetic</span>
       {% endif %}
+      {% if dataset.gated %}
+      <span class="dataset-card__badge dataset-badge--gated" title="The dataset owner must approve each access request">Approval required</span>
+      {% endif %}
     </div>
 
     <div class="dataset-detail__actions">
@@ -59,7 +62,7 @@ layout: default
           <polyline points="15,3 21,3 21,9"></polyline>
           <line x1="10" y1="14" x2="21" y2="3"></line>
         </svg>
-        Access Dataset
+        {% if dataset.gated %}Request Access{% else %}Access Dataset{% endif %}
       </a>
       {% if dataset.paper_url %}
       <a href="{{ dataset.paper_url }}" class="btn btn--outline" target="_blank" rel="noopener">
@@ -147,6 +150,13 @@ layout: default
     </aside>
 
     <div class="dataset-detail__content">
+      {% if dataset.gated %}
+      <div class="access-notice" role="note">
+        <strong class="access-notice__title">Access needs the owner's approval</strong>
+        <p>This dataset is gated on Hugging Face. Sign in, request access on the dataset page, and wait for the owner to approve you. Approval is manual, so request it well before your project starts.</p>
+      </div>
+      {% endif %}
+
       {% if dataset.content_warning %}
       <div class="content-warning" role="note">
         <div>
@@ -160,6 +170,17 @@ layout: default
         <h2>Description</h2>
         {{ dataset.description | markdownify }}
       </section>
+
+      {% if dataset.notes %}
+      <aside class="notes-callout" aria-labelledby="notes-title">
+        <h2 class="notes-callout__title" id="notes-title">Notes</h2>
+        <ul class="notes-callout__list">
+          {% for note in dataset.notes %}
+          <li>{{ note }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
 
       {% if dataset.quickstart %}
       <section class="dataset-detail__section">

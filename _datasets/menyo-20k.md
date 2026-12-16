@@ -37,6 +37,8 @@ data_card:
   web_collection_ethics: "Some sources, such as TED talks, have terms that restrict commercial use, so the dataset is CC BY-NC 4.0."
   bias_and_representation: "Standard written Yoruba in a Nigerian context; regional dialects and informal speech are under-represented."
   values_and_community_alignment: "Preserves tone marks that many tools strip out. For your project: check whether your outputs keep diacritics correct, since they change meaning."
+notes:
+  - "Non-commercial use only, because of its TED and JW sources."
 featured: false
 date_added: "2026-12-04"
 ---

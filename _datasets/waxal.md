@@ -5,7 +5,7 @@ name: "WAXAL"
 tagline: "Large-scale ASR and TTS speech corpus for Sub-Saharan Africa"
 tasks: ["asr", "tts", "speech-recognition"]
 size: "~14,100 h collected audio (~2,340 h transcribed ASR) + 235+ h studio TTS"
-license: "CC-BY-4.0"
+license: "CC BY-SA 4.0 (Ghana languages: CC BY 4.0)"
 languages:
   - { name: "Acholi" }
   - { name: "Akan" }
@@ -29,7 +29,7 @@ difficulty: "advanced"
 source_url: "https://huggingface.co/datasets/google/WaxalNLP"
 source_type: "huggingface"
 description: |
-  Open speech corpus for 24 Sub-Saharan African languages from Google Research Africa and African partners: image-prompted natural speech for ASR and studio single-speaker recordings for TTS. CC-BY-4.0.
+  Open speech corpus for 24 Sub-Saharan African languages from Google Research Africa and African partners: image-prompted natural speech for ASR and studio single-speaker recordings for TTS. The licence varies by language (see Notes).
 paper_url: "https://arxiv.org/abs/2602.02734"
 project_ideas:
   - { description: "Build a voice assistant that answers farmers' questions in Luganda, by fine-tuning a small speech recognition model and adding a natural-sounding Luganda voice.", path: "Conversational assistant" }
@@ -56,6 +56,8 @@ data_card:
   web_collection_ethics: "Not web-scraped. Recorded with participants through partner institutions (Makerere University, University of Ghana, Digital Umuganda, Media Trust, AIMS Senegal and others). Personal information was removed during transcription, and partners retain ownership of the data they collected."
   bias_and_representation: "Speaker metadata (age, gender, recording environment) lets you check balance. Transcribed hours vary a lot by language, image prompts steer vocabulary toward visual description, and TTS has few voices per language."
   values_and_community_alignment: "Built with African institutions that keep ownership, and released openly. For your project: choose one language community, report results by speaker gender and age, and share findings back with that community."
+notes:
+  - "Licence varies by language: CC BY-SA 4.0 for most, and CC BY 4.0 for the University of Ghana languages (Akan, Ewe, Dagbani, Dagaare, Ikposo, Baoule). Check the licence table on the dataset card for your language."
 featured: false
 date_added: "2026-12-04"
 ---

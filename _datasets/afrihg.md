@@ -5,7 +5,7 @@ name: "AfriHG"
 tagline: "News headline generation for 16 languages spoken in Africa"
 tasks: ["headline-generation", "summarization", "text-generation"]
 size: "Article-headline pairs in 16 languages"
-license: "CC BY-NC-SA 4.0 (XL-Sum portion); check repo"
+license: "Apache 2.0"
 languages:
   - { name: "Amharic" }
   - { name: "Hausa" }
@@ -37,7 +37,7 @@ project_ideas:
 limitations:
   - { problem: "Overlaps with XL-Sum, so test articles can leak into training.", fix: "Remove duplicate articles before splitting." }
   - { problem: "Non-Latin scripts (e.g. Amharic) score very low.", fix: "Start with Latin-script languages or use a tokenizer built for that script." }
-  - { problem: "Non-commercial licence and news only.", fix: "Use for research, and check that headlines are factually correct." }
+  - { problem: "The repo is Apache 2.0, but its articles come from XL-Sum (CC BY-NC-SA 4.0) and MasakhaNEWS, and are news only.", fix: "Use it for non-commercial research, and check that headlines are factually correct." }
 io:
   - input: "News article text"
     input_example: "A Swahili article about heavy rains in a region"
@@ -51,6 +51,8 @@ data_card:
   web_collection_ethics: "Built from news scraped from BBC, VOA (Shona) and Isolezwe (isiXhosa, isiZulu) websites. Copyright stays with the publishers, and the XL-Sum portion is CC BY-NC-SA 4.0, so use it for non-commercial research."
   bias_and_representation: "News language only, from a few outlets; 13 of the 16 languages come from BBC, so their editorial style dominates. Non-Latin scripts are harder for current models."
   values_and_community_alignment: "Helps readers skim news in their own language. For your project: ask native readers whether generated headlines are accurate and not misleading."
+notes:
+  - "The repo is Apache 2.0, but its articles come from XL-Sum (CC BY-NC-SA 4.0) and MasakhaNEWS, which keep their own terms."
 featured: false
 date_added: "2026-12-04"
 ---

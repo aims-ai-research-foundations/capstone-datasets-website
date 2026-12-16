@@ -4,6 +4,7 @@
 # Errors fail the run (broken structure that would break the site).
 # Warnings are printed but do not fail (data quality hints).
 
+require "date"
 require "yaml"
 
 ROOT      = File.expand_path("..", __dir__)
@@ -68,6 +69,9 @@ pages.each do |path|
 
   Array(fm["project_ideas"]).each do |i|
     errors << "#{name}: project_ideas entries need 'description'" if i["description"].to_s.empty?
+  end
+  Array(fm["notes"]).each do |n|
+    errors << "#{name}: notes entries must be non-empty text" unless n.is_a?(String) && !n.strip.empty?
   end
   Array(fm["limitations"]).each do |l|
     errors << "#{name}: limitations entries need 'problem' and 'fix'" if l["problem"].to_s.empty? || l["fix"].to_s.empty?
