@@ -101,11 +101,11 @@ layout: default
 
     <!-- Datasets Section -->
     <section class="dataset-detail__section">
-      <h2>Recommended Datasets</h2>
+      <h2 id="course-datasets-heading">Recommended Datasets</h2>
       <p class="text-gray-600 mb-6">{{ course_datasets.size }} datasets are aligned with this course for hands-on exercises and projects.</p>
 
       {% if course_datasets.size > 0 %}
-      <div class="grid grid--3">
+      <div class="grid grid--3" id="course-dataset-grid">
         {% for dataset in site.data.datasets %}
           {% if dataset.courses contains course.course_id %}
           <div class="dataset-card">
@@ -126,8 +126,9 @@ layout: default
                 {% for lang in dataset.languages limit:4 %}
                 <span class="dataset-card__lang">{{ lang.name }}</span>
                 {% endfor %}
-                {% if dataset.languages.size > 4 %}
-                <span class="dataset-card__lang">+{{ dataset.languages.size | minus: 4 }} more</span>
+                {% assign lang_total = dataset.language_count | default: dataset.languages.size %}
+                {% if lang_total > 4 %}
+                <span class="dataset-card__lang">+{{ lang_total | minus: 4 }} more</span>
                 {% endif %}
               </div>
             </div>
@@ -143,6 +144,22 @@ layout: default
           {% endif %}
         {% endfor %}
       </div>
+
+      <nav class="pagination" id="course-dataset-pagination" aria-label="Recommended dataset pages" hidden></nav>
+
+      <script src="{{ '/assets/js/pagination.js' | relative_url }}"></script>
+      <script>
+        // Page through this course's datasets, 12 at a time
+        document.addEventListener('DOMContentLoaded', function() {
+          const grid = document.getElementById('course-dataset-grid');
+          const pager = createPagination({
+            nav: document.getElementById('course-dataset-pagination'),
+            pageSize: 12,
+            scrollTarget: document.getElementById('course-datasets-heading'),
+          });
+          pager.setItems(Array.from(grid.querySelectorAll('.dataset-card')));
+        });
+      </script>
       {% else %}
       <p class="text-gray-500">No datasets are currently tagged for this course. Check the <a href="{{ '/datasets/' | relative_url }}">full dataset catalog</a>.</p>
       {% endif %}

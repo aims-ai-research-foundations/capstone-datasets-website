@@ -1,0 +1,41 @@
+name: CI
+
+# Runs on every pull request (including from forks) and on pushes to other branches.
+# Read-only token: safe for public contributions.
+on:
+  pull_request:
+  push:
+    branches-ignore: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+
+      - name: Validate dataset catalog
+        run: ruby scripts/validate_datasets.rb
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check dataset count matches catalog
+        run: |
+          expected=$(grep -c '^- id:' _data/datasets.yml)
+          actual=$(grep -o 'class="dataset-card"' _site/datasets/index.html | wc -l | tr -d ' ')
+          echo "catalog=$expected rendered=$actual"
+          test "$expected" = "$actual"

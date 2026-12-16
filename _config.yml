@@ -89,6 +89,8 @@ exclude:
   - node_modules
   - vendor
   - PLAN.md
+  - Makefile
+  - scripts
   - README.md
   - .git
   - .gitignore
